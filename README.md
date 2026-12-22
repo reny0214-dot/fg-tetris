@@ -32,6 +32,22 @@ __테트리스 게임 Pytris에 다양한 모드, 이벤트, 스킨(이미지/�
 - Training
 <img src="https://user-images.githubusercontent.com/101505011/172139692-1f314047-c53c-457d-8748-cc3f098377de.png" width="400" height="200" >
 
+
+## 🌐 웹에서 플레이 (Web version)
+브라우저에서 바로 플레이: **https://reny0214-dot.github.io/fg-tetris/**
+
+- [pygbag](https://github.com/pygame-web/pygbag)으로 WebAssembly 빌드하여 GitHub Pages에 자동 배포합니다 (`.github/workflows/pages.yml`).
+- `tools/build_web.py`가 원본 `FG_TETRIS/`를 웹용으로 변환합니다: 게임 루프 async 변환, 이미지 캐싱, WAV→OGG 변환, 대용량 이미지 축소 (188MB → 약 29MB).
+- Vercel에서도 이 레포를 Import하면 `vercel.json` 설정대로 빌드·배포됩니다.
+- 첫 로딩 시 화면을 한 번 클릭해야 시작/소리가 재생됩니다 (브라우저 자동재생 정책). 웹 버전의 리더보드는 새로고침하면 초기화됩니다.
+
+로컬 웹 빌드:
+```
+pip install -r tools/requirements-web.txt
+python tools/build_web.py
+python -m pygbag --title "FG Tetris" --ume_block 0 web   # http://localhost:8000
+```
+
 <br>
 
 ## Development Environment

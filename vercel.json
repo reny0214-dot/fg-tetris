@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "python3 -m pip install -r tools/requirements-web.txt",
+  "buildCommand": "python3 tools/build_web.py && python3 -m pygbag --build --title \"FG Tetris\" --ume_block 0 web",
+  "outputDirectory": "web/build/web",
+  "headers": [
+    { "source": "/(.*)\\.apk", "headers": [{ "key": "Content-Type", "value": "application/octet-stream" }] }
+  ]
+}
